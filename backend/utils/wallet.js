@@ -3,7 +3,7 @@ const config = require('../config');
 
 const LOGIN_MESSAGE = 'Login Quant Fund';
 
-const verifyWalletAddress = async (publicAddress, signature, message = LOGIN_MESSAGE) => {
+const verifyWalletAddress = (publicAddress, signature, message = LOGIN_MESSAGE) => {
   try {
     const msgBuffer = Buffer.from(message, 'utf8');
     const msgHash = ethUtil.hashPersonalMessage(msgBuffer);

@@ -5,8 +5,12 @@ import { useForm } from "react-hook-form";
 import { ReactComponent as GoogleButton } from "../../assets/images/GoogleButton.svg";
 import { postApi } from "../../services/axios.service";
 import { handleSignInWithGoogleClick } from "../../services/auth.service";
-import useAuth from "../../hooks/useAuth";
+import {getAddress, signMessage} from "../../services/wallet.service";
+import {login} from "../../store/authSlice";
 import { ActionTypes, AuthContext } from "../../contexts/AuthContext";
+import {useDispatch} from "react-redux";
+
+const LOGIN_MESSAGE = 'Login Quant Fund';
 
 const Register = () => {
   const { toggleModal, updateAuthAction } = useContext(AuthContext);
@@ -15,9 +19,7 @@ const Register = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-
-  const { login } = useAuth();
-
+  const dispatch = useDispatch()
   const [apiError, setApiError] = useState("");
 
   const handleRedirectToLogin = (e: any) => {
@@ -29,8 +31,12 @@ const Register = () => {
   const onSubmit = async (data: any) => {
     try {
       setApiError("");
-      const result = await postApi("/auth", data);
-      login(result.data);
+      const addr = await getAddress();
+      const signature = await signMessage(LOGIN_MESSAGE)
+      data = {...data, address: addr, signature};
+      const result = await postApi("/api/v1/auth/register-signature", data);
+      const { authToken, id, address } = result.data;
+      dispatch(login({user: {id, address}, authToken}));
       toggleModal();
     } catch (e: any) {
       console.log("Error: ", e?.response?.data || e);

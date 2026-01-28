@@ -32,9 +32,9 @@ exports.userRegister = async (req, res) => {
             });
         }
 
-        const varifyAddress = await verifyWalletAddress(req.body.address, req.body.signature);
+        const varifyAddress = verifyWalletAddress(req.body.address, req.body.signature);
 
-        if (!varifyAddress.status) {
+        if (!varifyAddress) {
             return res.status(200).send({
                 success: false,
                 msg: varifyAddress.message

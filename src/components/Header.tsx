@@ -7,6 +7,7 @@ import Button from "../UI/Button";
 import { useWeb3React } from "@web3-react/core";
 import ConnectWallet from "./auth/ConnectWallet";
 import { AuthContext, ActionTypes } from "../contexts/AuthContext";
+import {useSelector} from "react-redux";
 // const style = {
 //   position: "absolute" as "absolute",
 //   top: "50%",
@@ -18,6 +19,8 @@ import { AuthContext, ActionTypes } from "../contexts/AuthContext";
 
 export function Header() {
   const { updateAuthAction, isAuthenticated } = useContext(AuthContext);
+  // TODO: remove this and use isAuthenticated from AuthContext. Prefer redux state over context.
+  const isAuthenticated2 = useSelector((state: any) => state.auth.isAuthenticated);
   const { account } = useWeb3React();
 
   const handleLogin = () => {
@@ -45,7 +48,7 @@ export function Header() {
               backgroundBlendMode: "hard-light",
             }}
           >
-            {isAuthenticated && (
+            {isAuthenticated2 && (
               <div className="flex h-full px-4 py-1">
                 <img src={RewardWheel} alt="RewardWheel" className="" />
 
@@ -64,7 +67,7 @@ export function Header() {
               ></div>
             </div>
           </div>
-          {isAuthenticated && (
+          {isAuthenticated2 && (
             <div className="flex items-center justify-end px-2 py-1 ml-40 bg-white rounded-lg h-fit">
               <img src={RewardWheel} alt="RewardWheel" className="w-10 h-10" />
               <div className="flex flex-col w-full text-xs">
@@ -84,7 +87,7 @@ export function Header() {
           </a>
         </div>
         <div className="flex self-center justify-end space-x-4 justify-self-end ">
-          {!isAuthenticated && (
+          {!isAuthenticated2 && (
             <Button
               color="default"
               onClick={handleLogin}

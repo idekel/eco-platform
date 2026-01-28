@@ -1,8 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/auth.controller');
+const registerController = require('../controllers/register.controller');
 const { ensureWebToken } = require('../middleware/auth.middleware');
 
+router.post('/register-signature', registerController.userRegister)
 router.post('/login-signature', authController.loginWithSignature);
 router.get('/me', ensureWebToken, authController.me);
 router.post('/refresh', authController.refresh);
